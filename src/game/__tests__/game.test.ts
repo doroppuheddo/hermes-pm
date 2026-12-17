@@ -59,6 +59,63 @@ function walkTo(engine: GameEngine, dir: Direction, tiles: number): void {
   }
 }
 
+test('Pear Roads are an optional round trip from a fresh Timberbrook save', () => {
+  installMemoryLocalStorage();
+  const engine = new GameEngine();
+  engine.mode = 'OVERWORLD';
+  walkTo(engine, 'LEFT', 5);
+  assert.equal(engine.save.mapId, 'crossroads');
+  walkTo(engine, 'DOWN', 1);
+  assert.deepEqual([engine.save.mapId, engine.save.x, engine.save.y], ['ashenvale', 1, 8]);
+  assert.equal(engine.save.party.length, 0);
+});
+
+test('Crossroads artisans offer optional local conversations at their workplaces', () => {
+  installMemoryLocalStorage();
+  for (const [name, tool] of [['Rowan', 'lens'], ['Ione', 'shuttle'], ['Pip', 'paddle']]) {
+    const npc = MAPS.crossroads.npcs.find(n => n.name === name);
+    assert.ok(npc, name);
+    const game = new GameEngine();
+    game.mode = 'OVERWORLD';
+    Object.assign(game.save, { mapId: 'crossroads', x: npc.x, y: npc.y + 1, dir: 'UP' });
+    game.pressButton('A');
+    assert.equal(game.mode, 'DIALOGUE');
+    assert.match(game.dialogueQueue.join(' '), new RegExp(tool, 'i'));
+    while (game.mode as string === 'DIALOGUE') game.pressButton('A');
+    assert.equal(game.mode, 'OVERWORLD');
+  }
+});
+
+test('Pear Roads district keeps all four compass bearings on the walk out and back', () => {
+  installMemoryLocalStorage();
+  const routes = [
+    ['UP', 'DOWN', 11, 1, 'Pear Terraces'], ['RIGHT', 'LEFT', 21, 8, 'Reed Bridge'],
+    ['DOWN', 'UP', 11, 15, 'Clay End'], ['LEFT', 'RIGHT', 1, 8, 'Coppice Yard'],
+  ] as const;
+  for (const [out, back, x, y, landmark] of routes) {
+    const engine = new GameEngine();
+    engine.mode = 'OVERWORLD';
+    Object.assign(engine.save, { mapId: 'crossroads', x, y });
+    walkTo(engine, out, 1);
+    assert.equal(engine.save.mapId, 'district');
+    assert.equal(engine.save.dir, out);
+    saveGameData(engine.save);
+    assert.equal(loadSavedGame()?.mapId, 'district');
+    const sign = MAPS.district.npcs.find(n => n.name === landmark);
+    assert.ok(sign, `${landmark} should be marked`);
+    const distance = () => Math.abs(engine.save.x - sign.x) + Math.abs(engine.save.y - sign.y);
+    const steps = distance() - 1;
+    assert.ok(steps > 0);
+    walkTo(engine, out, steps);
+    assert.equal(distance(), 1);
+    engine.pressButton('A');
+    assert.match(engine.dialogueQueue.join(' '), new RegExp(landmark, 'i'));
+    while (engine.mode as string === 'DIALOGUE') engine.pressButton('A');
+    walkTo(engine, back, steps + 1);
+    assert.deepEqual([engine.save.mapId, engine.save.x, engine.save.y], ['crossroads', x, y]);
+  }
+});
+
 test('map definitions have consistent dimensions, valid tiles, valid warps, and valid entities', () => {
   for (const map of Object.values(MAPS)) {
     assert.equal(map.tiles.length, map.height, `${map.id} height mismatch`);

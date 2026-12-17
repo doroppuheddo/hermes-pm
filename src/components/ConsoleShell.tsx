@@ -831,7 +831,7 @@ export const ConsoleShell: React.FC = () => {
       <footer className="w-full max-w-5xl flex items-center justify-between text-[11px] text-slate-500 shrink-0">
         <span>Auto-saves to browser storage · Gamepad supported</span>
         <span className="hidden sm:inline">
-          Shrink outdoors with C · Enter Crestwood Archive Wing from Manor Grounds or 1F
+          From Timberbrook: west to Crossroads · East to Crestwood Manor · C to shrink outdoors
         </span>
       </footer>
     </div>

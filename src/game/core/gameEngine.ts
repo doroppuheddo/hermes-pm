@@ -1097,7 +1097,7 @@ export class GameEngine {
     if (tile === 'SIGN') {
       soundEngine.playSfx('blip');
       const mapSignMsg: Record<string, string> = {
-        ashenvale: "TIMBERBROOK: Cozy timber homes & layered cliffs! Step on the Shrink Stump or press C to shrink to thumb size!",
+        ashenvale: "TIMBERBROOK: West to Crossroads and the Pear Roads. East to Crestwood Manor. Step on the Shrink Stump or press C to shrink to thumb size!",
         ember_trail: 'GREENLEAF CLIFFS: North to Brookhaven. Hop down layered ledges for quick returns!',
         cinderbrook: 'BROOKHAVEN: Timber Inn & Mart (West) · Sunstone Grotto (East) · Shrink Stump -> Puddle Lake!',
         giant_meadow: 'GRASSBLADE FOREST: Mushroom houses ahead · East to Puddle Lake · Press C (SHRINK) to grow tall!',

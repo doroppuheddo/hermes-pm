@@ -1,0 +1,72 @@
+import type { MapDefinition } from '../types';
+
+export const crossroads: MapDefinition = {
+  id: 'crossroads', name: 'CROSSROADS', subtitle: 'The Old Pear Green',
+  width: 23, height: 17, isIndoor: false,
+  tiles: [
+    'TTTTTTTTTTT:TTTTTTTTTTT',
+    'T..*......:::.....*...T',
+    'T.PPPP....:::..BBBBB..T',
+    'T.PPPP....:::..BBBBB..T',
+    'T.####....:::..#####..T',
+    'T..*:::...:::...:::*..T',
+    'T.....::::::::::::....T',
+    'T.......:::::::.......T',
+    '::::::::::.T.::::::::::',
+    'T.......:::.:::.......T',
+    'T......:::::::::......T',
+    'T.RRQR::..:::..::..*..T',
+    'T.RRRR::..:::...:.....T',
+    'T.####::..:::...:..==.T',
+    'T....:::..:::...:.....T',
+    'T.*.......:::...:...*.T',
+    'TTTTTTTTTTT:TTTT:TTTTTT',
+  ],
+  warps: [
+    { x: 11, y: 0, targetMapId: 'district', targetX: 11, targetY: 5, targetDir: 'UP' },
+    { x: 22, y: 8, targetMapId: 'district', targetX: 15, targetY: 8, targetDir: 'RIGHT' },
+    { x: 11, y: 16, targetMapId: 'district', targetX: 11, targetY: 11, targetDir: 'DOWN' },
+    { x: 0, y: 8, targetMapId: 'district', targetX: 7, targetY: 8, targetDir: 'LEFT' },
+    { x: 16, y: 16, targetMapId: 'ashenvale', targetX: 1, targetY: 8, targetDir: 'RIGHT' },
+  ],
+  npcs: [
+    { id: 'pear_rowan', name: 'Rowan', x: 4, y: 5, dir: 'DOWN', sprite: 'PROF', dialogue: ['ROWAN: Hold this brass lens to the light. See the little veins in the pear leaf?', 'I draw them here at the field studio. No two leaves have quite the same map.'] },
+    { id: 'pear_ione', name: 'Ione', x: 17, y: 5, dir: 'DOWN', sprite: 'GIRL', dialogue: ['IONE: Catch! That is my loom shuttle. The blue thread is dyed with reed flowers.', 'The cloth on the line is still wet. Come around this side of the dye house.'] },
+    { id: 'pear_pip', name: 'Pip', x: 4, y: 14, dir: 'DOWN', sprite: 'CLERK', dialogue: ['PIP: One tap with this paddle and the clay takes the pear stamp.', 'The tiles beside the kiln are cool enough to handle. The red ones need another hour.'] },
+  ], encounters: [],
+};
+
+export const district: MapDefinition = {
+  id: 'district', name: 'PEAR DISTRICT', subtitle: 'Four Roads Around the Green', width: 23, height: 17, isIndoor: false,
+  tiles: [
+    'TTTTTTTTTTTTTTTTTTTTTTT',
+    'TT..**...:::::...**..TT',
+    'T....----..:..----....T',
+    'T..TT......:.....~....T',
+    'T...T......:.....~....T',
+    'T......:::::::::.~....T',
+    'TT.....:...:...:.~....T',
+    'TT.....:..TTT..:.~....T',
+    'T:::::::::TTT::::W::::T',
+    'TT.....:..TTT..:.~....T',
+    'T......:...:...:.~....T',
+    'T......:::::::::.~....T',
+    'T...%%.....:.....~....T',
+    'T...%%%%...:.....~....T',
+    'T......%%..:...**~....T',
+    'TT.........:.........TT',
+    'TTTTTTTTTTTTTTTTTTTTTTT',
+  ],
+  warps: [
+    { x: 11, y: 6, targetMapId: 'crossroads', targetX: 11, targetY: 1, targetDir: 'DOWN' },
+    { x: 14, y: 8, targetMapId: 'crossroads', targetX: 21, targetY: 8, targetDir: 'LEFT' },
+    { x: 11, y: 10, targetMapId: 'crossroads', targetX: 11, targetY: 15, targetDir: 'UP' },
+    { x: 8, y: 8, targetMapId: 'crossroads', targetX: 1, targetY: 8, targetDir: 'RIGHT' },
+  ],
+  npcs: [
+    { id: 'pear_north', name: 'Pear Terraces', x: 11, y: 1, dir: 'DOWN', sprite: 'SIGN', dialogue: ['Pear Terraces. Pick only the windfalls. South to the green.'] },
+    { id: 'pear_east', name: 'Reed Bridge', x: 20, y: 8, dir: 'DOWN', sprite: 'SIGN', dialogue: ['Reed Bridge. Leave room for the dye carts. West to the green.'] },
+    { id: 'pear_south', name: 'Clay End', x: 11, y: 15, dir: 'DOWN', sprite: 'SIGN', dialogue: ['Clay End. Set wet pots in the shade. North to the green.'] },
+    { id: 'pear_west', name: 'Coppice Yard', x: 2, y: 8, dir: 'DOWN', sprite: 'SIGN', dialogue: ['Coppice Yard. Stack cut branches here. East to the green.'] },
+  ], encounters: [],
+};

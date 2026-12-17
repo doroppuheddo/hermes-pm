@@ -1,5 +1,7 @@
 import { MapDefinition, TileType } from '../types';
 
+import { crossroads, district } from './pearRoads';
+
 export const CHAR_TO_TILE: Record<string, TileType> = {
   '.': 'GRASS',
   ',': 'TALL_GRASS',
@@ -91,6 +93,8 @@ export const SOLID_TILES = new Set<TileType>([
 ]);
 
 export const MAPS: Record<string, MapDefinition> = {
+  crossroads,
+  district,
   ashenvale: {
     id: 'ashenvale',
     name: 'TIMBERBROOK',
@@ -107,8 +111,8 @@ export const MAPS: Record<string, MapDefinition> = {
       'T..#####..::..######.T', // 5
       'T..##D##..::..##D###.T', // 6 doors: (5,6) home, (16,6) studio
       'O....:....::....:....T', // 7
-      '%S...:::::::::::::::::', // 8 east road -> CRESTWOOD MANOR!
-      '%..====...::...=====::', // 9 fenced garden pockets
+      '::::::::::::::::::::::', // 8 east road -> CRESTWOOD MANOR!
+      '%..S===...::...=====::', // 9 fenced garden pockets
       '%..**.....::....*....T', // 10
       '%$.......K::.........T', // 11 (9,11) Shrink Stump + western sandy shore
       '%..**....~~~....**...T', // 12 village pond right next to stump!
@@ -119,6 +123,7 @@ export const MAPS: Record<string, MapDefinition> = {
       'TTTTTTTTTTTTTTTTTTTTTT', // 17
     ],
     warps: [
+      { x: 0, y: 8, targetMapId: 'crossroads', targetX: 16, targetY: 15, targetDir: 'UP' },
       { x: 10, y: 0, targetMapId: 'ember_trail', targetX: 10, targetY: 24, targetDir: 'UP' },
       { x: 11, y: 0, targetMapId: 'ember_trail', targetX: 11, targetY: 24, targetDir: 'UP' },
       { x: 5, y: 6, targetMapId: 'home_inside', targetX: 4, targetY: 6, targetDir: 'UP' },
