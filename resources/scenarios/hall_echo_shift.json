@@ -1,0 +1,117 @@
+{
+  "scenario_id": "hall_echo_shift",
+  "title": "Mirror Shift",
+  "base_layout": "mansion_hall",
+  "supported_layers": ["day", "horror_echo"],
+  "initial_sub_layer": "day",
+  "palette": "day",
+  "initial_flags": {
+    "active_sub_layer": "day",
+    "echo_day_plaque_read": false,
+    "has_winding_key": false,
+    "echo_night_clue_read": false,
+    "echo_clock_wound": false,
+    "hall_echo_escaped": false
+  },
+  "entities": [
+    {
+      "entity_id": "echo_dual_door",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["locked", "exit", "cross_layer"],
+      "params": {
+        "required_flag": "echo_clock_wound",
+        "unlock_flag": "hall_echo_escaped",
+        "clue_id": "clue_echo_door"
+      }
+    },
+    {
+      "entity_id": "echo_resonator_bell",
+      "entity_type": "layer_shifter",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["toggle", "layer_switch", "two_tier_inspect"],
+      "params": {
+        "toggles_flag": "active_sub_layer",
+        "values": ["day", "horror_echo"],
+        "emits_global": "layer_switch_requested",
+        "clue_id": "clue_echo_resonator"
+      }
+    },
+    {
+      "entity_id": "echo_split_portrait",
+      "entity_type": "layered_clue_container",
+      "slot_id": "west_corner",
+      "x": 2,
+      "y": 2,
+      "tags": ["layer_reactive", "two_tier_inspect"],
+      "params": {
+        "day": {
+          "sets_flag_on_tier2": "echo_day_plaque_read",
+          "rule_payload": "Wind rusted night mechanisms in noon light"
+        },
+        "horror_echo": {
+          "grants_item": "item_winding_key",
+          "sets_flag_on_loot": "has_winding_key",
+          "sets_flag_on_tier2": "echo_night_clue_read",
+          "value_payload": "03:00"
+        },
+        "clue_id": "clue_echo_portrait"
+      }
+    },
+    {
+      "entity_id": "echo_shadow_rubble",
+      "entity_type": "layered_obstacle",
+      "slot_id": "east_corner",
+      "x": 12,
+      "y": 2,
+      "tags": ["layer_barrier", "shortcut_zone"],
+      "params": {
+        "day": { "solid": true, "visual": "stacked_crates" },
+        "horror_echo": { "solid": false, "visual": "collapsed_ash" },
+        "clue_id": "clue_echo_corner"
+      }
+    },
+    {
+      "entity_id": "echo_noon_clock",
+      "entity_type": "locked_mechanism",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["layer_reactive", "minigame_trigger", "two_tier_inspect"],
+      "params": {
+        "active_only_in_layer": "day",
+        "required_item": "item_winding_key",
+        "minigame_config": {
+          "mechanic": "ring_dial",
+          "skin": "clock_face_sunlit",
+          "title": "NOON TIMEPIECE",
+          "prompt": "WIND TO SCARRED HOUR",
+          "dial_count": 2,
+          "dials": [
+            ["01", "02", "03", "04", "05", "06", "12"],
+            ["00", "15", "30", "45"]
+          ],
+          "solution": ["03", "00"]
+        },
+        "unlock_flag": "echo_clock_wound",
+        "clue_id": "clue_echo_clock"
+      }
+    },
+    {
+      "entity_id": "echo_tile_markers",
+      "entity_type": "floor_clue_zone",
+      "slot_id": "floor_grid",
+      "x": 7,
+      "y": 6,
+      "tags": ["safe_zone_highlight", "ambient_clue"],
+      "params": {
+        "safe_shift_tiles": [[7, 3], [7, 5], [6, 4], [8, 4]],
+        "clue_id": "clue_echo_floor"
+      }
+    }
+  ]
+}

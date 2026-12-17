@@ -1,0 +1,122 @@
+{
+  "scenario_id": "hall_horror",
+  "title": "The Last Recording",
+  "base_layout": "mansion_hall",
+  "layer": "horror",
+  "palette": "horror",
+  "initial_flags": {
+    "horror_tape_heard": false,
+    "horror_tongs_hint_seen": false,
+    "has_tongs": false,
+    "has_brass_key": false,
+    "clock_unlocked": false,
+    "has_medallion": false,
+    "hall_horror_escaped": false
+  },
+  "entities": [
+    {
+      "entity_id": "horror_door_exit",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["locked", "exit", "medallion_slot"],
+      "params": {
+        "required_item": "item_lion_medallion",
+        "unlock_flag": "hall_horror_escaped",
+        "clue_id": "clue_horror_door"
+      }
+    },
+    {
+      "entity_id": "horror_tape_desk",
+      "entity_type": "save_clue_station",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["save_point", "audio_log", "two_tier_inspect"],
+      "params": {
+        "saves_game": true,
+        "sets_flag_on_tier2": "horror_tape_heard",
+        "value_payload": "04:45",
+        "clue_id": "clue_horror_tape"
+      }
+    },
+    {
+      "entity_id": "horror_curio_cabinet",
+      "entity_type": "container",
+      "slot_id": "west_corner",
+      "x": 2,
+      "y": 2,
+      "tags": ["lootable", "two_tier_inspect"],
+      "params": {
+        "grants_item": "item_fireplace_tongs",
+        "sets_flag_on_loot": "has_tongs",
+        "sets_flag_on_tier2": "horror_tongs_hint_seen",
+        "clue_id": "clue_horror_cabinet"
+      }
+    },
+    {
+      "entity_id": "horror_hearth",
+      "entity_type": "hazard_container",
+      "slot_id": "east_corner",
+      "x": 12,
+      "y": 2,
+      "tags": ["hot_embers", "minigame_trigger"],
+      "params": {
+        "required_item": "item_fireplace_tongs",
+        "minigame_config": {
+          "mechanic": "timing_bar",
+          "skin": "ember_tongs_pull",
+          "title": "STEADY THE TONGS",
+          "prompt": "PRESS A IN THE GOLD ZONE",
+          "beats": 2,
+          "zone_width": 0.28,
+          "cursor_speed": 1.05
+        },
+        "unlock_flag": "has_brass_key",
+        "grants_item": "item_brass_key",
+        "clue_id": "clue_horror_hearth"
+      }
+    },
+    {
+      "entity_id": "horror_grandfather_clock",
+      "entity_type": "locked_mechanism",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["key_lock", "minigame_trigger", "two_tier_inspect"],
+      "params": {
+        "stage1_required_item": "item_brass_key",
+        "stage1_flag": "clock_unlocked",
+        "minigame_config": {
+          "mechanic": "ring_dial",
+          "skin": "clock_face_brass",
+          "title": "GRANDFATHER CLOCK",
+          "prompt": "SET HOUR : MINUTE",
+          "dial_count": 2,
+          "dials": [
+            ["01", "02", "03", "04", "05", "06", "12"],
+            ["00", "15", "30", "45"]
+          ],
+          "solution": ["04", "45"]
+        },
+        "unlock_flag": "has_medallion",
+        "grants_item": "item_lion_medallion",
+        "clue_id": "clue_horror_clock"
+      }
+    },
+    {
+      "entity_id": "horror_loose_boards",
+      "entity_type": "floor_clue_zone",
+      "slot_id": "floor_grid",
+      "x": 10,
+      "y": 6,
+      "tags": ["creak_audio", "ambient_clue"],
+      "params": {
+        "creak_tiles": [[4, 5], [5, 5], [6, 6]],
+        "scratch_mark_tile": [10, 6],
+        "clue_id": "clue_horror_floor_scratches"
+      }
+    }
+  ]
+}

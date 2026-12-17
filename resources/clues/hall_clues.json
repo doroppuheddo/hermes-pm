@@ -1,0 +1,205 @@
+{
+  "clue_horror_tape": {
+    "tier1": "A heavy reel-to-reel recorder sits on the mahogany table, spools still warm.",
+    "before": "The magnetic ribbon is cued. Inspect closer to play the last recording (and save progress).",
+    "after": "Playback: '...power cut at 04:45... I dropped the parlor key in the east hearth. Lock the lion crest behind midnight.'",
+    "resolved": "The spool clicks empty. Its warning already got the Lion Medallion into your hand."
+  },
+  "clue_horror_cabinet": {
+    "tier1": "An oak curio cabinet with tarnished brass hinges.",
+    "before": "An engraved tag warns: 'Ash burns skin—use iron on hot brass.' Inside hang heavy Fireplace Tongs! (Took Tongs)",
+    "after": "Empty hook silhouettes remain. Those iron tongs should reach deep into the east hearth.",
+    "resolved": "Just dust and splintered glass shelves now."
+  },
+  "clue_horror_hearth": {
+    "tier1": "Faint orange embers breathe beneath a collapsed iron grate.",
+    "before": "Something brass glints under the live coals, but bare skin would blister immediately.",
+    "after": "Embers pulse hot! Steady the Fireplace Tongs to pull the Brass Key clear without scattering ash.",
+    "resolved": "Cold black cinders. You already pulled the Tarnished Brass Key clear."
+  },
+  "clue_horror_clock": {
+    "tier1": "A tall grandfather clock frozen with its glass face latched.",
+    "before": "A tiny brass keyhole seals the pendulum case. Note etched below: 'Set hands to the moment silence fell.'",
+    "after": "Your Brass Key springs the latch! Now set the twin clock hands to the time from the recording.",
+    "resolved": "Hands rest calmly at 04:45. The Lion Crest Medallion alcove stands empty."
+  },
+  "clue_horror_door": {
+    "tier1": "Double oak exit doors bound by a circular iron latch.",
+    "before": "A circular lion recess blocks the deadbolt—likely hidden inside the hall's oldest timepiece.",
+    "after": "The Lion Crest Medallion clicks flush into the deadbolt recess! Exit open!",
+    "resolved": "The heavy oak bolt slides wide open."
+  },
+  "clue_horror_floor_scratches": {
+    "tier1": "Loose oak floorboards creak sharply beneath a dusty rug corner.",
+    "before": "Roman numerals are carved deep into the timber planks: 'IV : XLV'.",
+    "after": "Matching scratches confirm 'IV : XLV' (04:45) for the grandfather clock south.",
+    "resolved": "Old timber markings—already solved."
+  },
+
+  "clue_escape_painting": {
+    "tier1": "A heavy brass-framed diagram of three geometric seals hangs slightly askew.",
+    "before": "Architect's stamp along the corner: 'OVERRIDE ORDER (Top to Bottom): ▲ TRIANGLE · ● CIRCLE · ■ SQUARE.'",
+    "after": "Order confirmed: ▲ first, ● second, ■ last. Pair each shape with the digits hidden on the south stone.",
+    "resolved": "The diagram's override sequence has already been accepted by the terminal."
+  },
+  "clue_escape_uv_rack": {
+    "tier1": "An emergency wall bracket holding a capped steel flashlight.",
+    "before": "Snapped the UV Inspection Torch free! Built for revealing phosphor security ink.",
+    "after": "Empty bracket. Sweep your UV beam across faint smudges on the south masonry.",
+    "resolved": "Empty emergency bracket; its torch uncovered the wall digits."
+  },
+  "clue_escape_south_wall": {
+    "tier1": "Flat stone paneling marked with barely visible pale smudges.",
+    "before": "Too faint in white light—these smudges need an ultraviolet lamp to fluoresce.",
+    "after": "UV beam ignites neon phosphor across three stones: '■ = 2' ... '▲ = 4' ... '● = 7'.",
+    "resolved": "Crisp phosphor numbers glow under UV: ■=2, ▲=4, ●=7."
+  },
+  "clue_escape_terminal": {
+    "tier1": "A bolted steel security terminal humming softly on a pedestal.",
+    "before": "CRT Prompt: 'ENTER 3-DIGIT LOCKDOWN PIN.' Check the west portrait & south wall for digits.",
+    "after": "PIN ACCEPTED! Warning: 'RELAY UNSTABLE—STABILIZE VOLTAGE' to power the north blast door.",
+    "resolved": "Steady emerald CRT readout: 'NORTH BLAST DOOR UNLOCKED.'"
+  },
+  "clue_escape_floor": {
+    "tier1": "Hazard tape traces recessed power conduits toward the north blast shutter.",
+    "before": "Insulated cables link the center terminal directly to the north exit seal.",
+    "after": "Sparks stutter inside the floor grate—stabilize voltage at the center terminal!",
+    "resolved": "Floor conduit LEDs pulse solid emerald from pedestal to exit."
+  },
+  "clue_escape_door": {
+    "tier1": "A reinforced steel blast shutter with an unlit lock bar.",
+    "before": "Deadlocked—power conduits run straight back to the center security terminal.",
+    "after": "Emerald LED lit! Hydraulic deadbolt retracts cleanly.",
+    "resolved": "Blast shutter open!"
+  },
+
+  "clue_zelda_crystal": {
+    "tier1": "A faceted polarity crystal hovering atop the center stone plinth.",
+    "before": "Amber raises Amber blocks; Azure raises Azure blocks. Strike to shift polarity!",
+    "after": "Alternating blocks hum across the floor—use ice momentum to slide the statue east.",
+    "resolved": "Crystal hums peacefully while the eastern seal stays depressed."
+  },
+  "clue_zelda_statue": {
+    "tier1": "A heavy stone guardian resting on worn stone rails.",
+    "before": "Carved base inscription: 'Slide across the east frost onto the southern plate. Vault Rule: R · B · R.'",
+    "after": "Pedestal switch can recall the statue back to start anytime if you ever want a clean reset.",
+    "resolved": "The guardian statue anchors the pressure plate, holding the north gate high."
+  },
+  "clue_zelda_ice": {
+    "tier1": "Glassy frost blankets the eastern chamber floor.",
+    "before": "Zero friction! Anything pushed onto this ice slides straight until hitting a barrier or wall.",
+    "after": "Clear ice lane ready for the stone guardian.",
+    "resolved": "Crisp frost glistening beside the locked plate."
+  },
+  "clue_zelda_chest": {
+    "tier1": "An ornate treasure chest sealed by three red-blue crystal tumblers.",
+    "before": "Inscription: 'Set the three crystal shifts engraved beneath the guardian statue.'",
+    "after": "Unlocked with R-B-R! Claimed Relic 1/3: AZURE POLARITY SHARD!",
+    "resolved": "The vault chest lies open—Azure Polarity Shard already claimed."
+  },
+  "clue_zelda_door": {
+    "tier1": "Stone temple bars sealing the northern arch.",
+    "before": "Iron counterweight chains run down into the southeastern pressure plate.",
+    "after": "Pressure plate engaged! Heavy stone bars rise into the ceiling.",
+    "resolved": "Open passage!"
+  },
+
+  "clue_stealth_logbook": {
+    "tier1": "The watchman's ledger desk provides waist-high shadow cover (Checkpoint).",
+    "before": "Log: 'Guard pauses at corners. Light center planks echo loud! Ring the West Bell to clear the South Breaker.'",
+    "after": "Checkpoint active. Duck into the East Curtain Nook right after throwing the breaker!",
+    "resolved": "All patrol notes reviewed—ready for clean escape."
+  },
+  "clue_stealth_bell": {
+    "tier1": "A polished parlor desk bell on a corner stand.",
+    "before": "Picked up Brass Service Bell! Press R / Bell anytime to ring a 4.5s decoy lure here!",
+    "after": "Service Bell in pocket—use it to draw the watchman off the southern aisle.",
+    "resolved": "The watchman keeps glancing nervously toward this bell stand."
+  },
+  "clue_stealth_nook": {
+    "tier1": "Heavy velvet drapery framing a shadowed wall recess.",
+    "before": "Step inside this curtain alcove to vanish completely from the guard's lantern cone.",
+    "after": "Hidden safely in velvet shadows—wait for his brisk patrol sweep to pass south.",
+    "resolved": "Safe shadow cover."
+  },
+  "clue_stealth_breaker": {
+    "tier1": "A brass magnetic-lock breaker bolted into the south stone.",
+    "before": "Looks noisy if slammed—align the silent needle timing bar while the guard checks west.",
+    "after": "Breaker thrown! Power cut to north exit—slip to East Nook before the guard inspects south!",
+    "resolved": "Power offline; north mag-lock unsealed."
+  },
+  "clue_stealth_door": {
+    "tier1": "Heavy iron exit bolted with an electromagnetic bar.",
+    "before": "Red mag-lock LED stays lit—cut the main breaker along the south wall.",
+    "after": "Mag-lock off! Quiet steps carry you safely out of the hall!",
+    "resolved": "Clean stealth exit unlocked!"
+  },
+
+  "clue_pattern_plaque": {
+    "tier1": "A stone tablet etched with four painted compass sigils.",
+    "before": "Compass Key: GOLD = North · EMERALD = East · CRIMSON = South · COBALT = West.",
+    "after": "Echo the Obelisk's color flashes across the four floor compass plates in exact order.",
+    "resolved": "Compass mapping verified cleanly."
+  },
+  "clue_pattern_obelisk": {
+    "tier1": "A singing quartz obelisk pulsing gently in the center of the hall.",
+    "before": "Read the West Compass Tablet first so you know which floor plates match its four flashes!",
+    "after": "Watch the pulses carefully and step onto the matching N/E/S/W plates. Tap East Crystal to replay.",
+    "resolved": "Harmonic sequence mastered! North seal door and south sanctuary unlocked."
+  },
+  "clue_pattern_reset": {
+    "tier1": "A cool tuning crystal hovering over the east corner plinth.",
+    "before": "Touching this crystal clears your current step buffer and replays the Obelisk's melody.",
+    "after": "Buffer cleared—replaying current stage sequence!",
+    "resolved": "Crystal chimes softly in unison."
+  },
+  "clue_pattern_bonus": {
+    "tier1": "A golden tuning alcove tucked into the south masonry.",
+    "before": "Complete both Obelisk stages with zero mistakes—or pass the Harmony Timing Chime—to earn the Golden Tuning Crest!",
+    "after": "Harmonic resonance complete! Claimed Relic 3/3: GOLDEN TUNING CREST!",
+    "resolved": "Alcove empty; Golden Tuning Crest claimed."
+  },
+  "clue_pattern_door": {
+    "tier1": "Stone portal sealed by dual harmonic tuning bars.",
+    "before": "Silenced by ancient seals—complete both stages on the Center Singing Obelisk.",
+    "after": "Tuning bars dissolve into light! Exit unsealed.",
+    "resolved": "Harmonic gate wide open!"
+  },
+
+  "clue_echo_resonator": {
+    "tier1": "A cracked twin-toned bell pulsing on a center pedestal.",
+    "before": "Press Interact (or C/R) to shift mansion_hall in-place between Sunlit Day and Haunted Night!",
+    "after": "Realities linked: gather what survives in Night to repair what works in Day.",
+    "resolved": "Both timelines chime in perfect accord."
+  },
+  "clue_echo_portrait": {
+    "tier1": "A gilt-framed portrait reacting visibly to the hall's timeline.",
+    "before": "DAY Plaque: 'What rusts by night must be wound at noon.' NIGHT Backing: 'Set hands to 03:00!' (+ Rusted Winding Key)",
+    "after": "You have the Winding Key & 03:00 hour clue—shift back to Day and wind the South Clock!",
+    "resolved": "Portrait hangs calmly across both timelines."
+  },
+  "clue_echo_corner": {
+    "tier1": "An old storage corner that crumbles or stacks depending on the timeline.",
+    "before": "In Day, stacked crates block this corner; in Night, only collapsed ash remains.",
+    "after": "Timeline rubble shifts effortlessly beneath the Resonator Bell.",
+    "resolved": "Corner cleared."
+  },
+  "clue_echo_clock": {
+    "tier1": "An antique mantelpiece clock embedded in the south stone.",
+    "before": "In Night it is rusted shut; in Day its sunlit keyhole awaits a Winding Key & hour ('03:00').",
+    "after": "Rusted key fits sunlit brass cleanly! Wind the clock hands to 03:00!",
+    "resolved": "Chimes ring at 03:00 across both realities—unbolting the North Door!"
+  },
+  "clue_echo_door": {
+    "tier1": "An ornate arch etched with sun and crescent motifs.",
+    "before": "Locked until the Noon Timepiece winds to the hour scarred inside the Night Portrait.",
+    "after": "Dual seal satisfied! North exit stands wide open.",
+    "resolved": "Timeline escape clear!"
+  },
+  "clue_echo_floor": {
+    "tier1": "Inlaid brass tiles ring the Resonator Bell safely.",
+    "before": "Step onto clear tiles whenever shifting timelines so crates never trap you mid-step.",
+    "after": "Safe timeline anchor zone.",
+    "resolved": "Quiet brass floor tiles."
+  }
+}

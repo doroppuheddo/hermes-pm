@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "resolution_target": "240x160",
+  "palettes": {
+    "day": {
+      "label": "Sunlit Storybook Hall",
+      "used_in": ["hall_echo_shift:day"],
+      "room": {
+        "ink_outline": "#221824",
+        "wall_dark": "#7B685B",
+        "wall_mid": "#B6A690",
+        "wall_trim": "#E5DAC3",
+        "floor_shadow": "#8D5B39",
+        "floor_base": "#A97149",
+        "floor_detail": "#BA8156",
+        "prop_shadow": "#5E3F2D",
+        "prop_mid": "#D49B54",
+        "prop_highlight": "#FFE89E",
+        "accent_primary": "#F2C94C",
+        "accent_secondary": "#4BB56A"
+      },
+      "ui_box": {
+        "bg": "#FFF6DF",
+        "border_outer": "#221824",
+        "border_inner": "#C48A47",
+        "text": "#2A1E24",
+        "text_highlight": "#B45309"
+      },
+      "cue_states": {
+        "neutral": "#F2C94C",
+        "alert": "#E85D3F",
+        "solved": "#38B86D"
+      }
+    },
+    "horror": {
+      "label": "Candlelit Manor Decay",
+      "used_in": ["hall_horror", "hall_echo_shift:horror_echo"],
+      "room": {
+        "ink_outline": "#140D1C",
+        "wall_dark": "#261E2F",
+        "wall_mid": "#3D314A",
+        "wall_trim": "#5B4A68",
+        "floor_shadow": "#231922",
+        "floor_base": "#31232E",
+        "floor_detail": "#3E2C39",
+        "prop_shadow": "#38252E",
+        "prop_mid": "#8F6249",
+        "prop_highlight": "#E8B974",
+        "accent_primary": "#E86A33",
+        "accent_secondary": "#C49A45"
+      },
+      "ui_box": {
+        "bg": "#1B1522",
+        "border_outer": "#0D0912",
+        "border_inner": "#8A6B3F",
+        "text": "#F2E6D0",
+        "text_highlight": "#FF9B54"
+      },
+      "cue_states": {
+        "neutral": "#C49A45",
+        "alert": "#E64545",
+        "solved": "#68C97E"
+      }
+    },
+    "escape": {
+      "label": "Lockdown Steel & UV",
+      "used_in": ["hall_escape"],
+      "room": {
+        "ink_outline": "#101826",
+        "wall_dark": "#252E3D",
+        "wall_mid": "#3B475C",
+        "wall_trim": "#62748F",
+        "floor_shadow": "#1B222E",
+        "floor_base": "#252E3E",
+        "floor_detail": "#303B4E",
+        "prop_shadow": "#2E394A",
+        "prop_mid": "#6A7D96",
+        "prop_highlight": "#C7D8EB",
+        "accent_primary": "#45E08A",
+        "accent_secondary": "#A855F7"
+      },
+      "ui_box": {
+        "bg": "#111A24",
+        "border_outer": "#090F17",
+        "border_inner": "#3D637A",
+        "text": "#E0F2FE",
+        "text_highlight": "#45E08A"
+      },
+      "cue_states": {
+        "neutral": "#60A5FA",
+        "alert": "#F43F5E",
+        "solved": "#45E08A"
+      }
+    },
+    "zelda": {
+      "label": "Crystal Shrine Stone",
+      "used_in": ["hall_zelda"],
+      "room": {
+        "ink_outline": "#1B1E2E",
+        "wall_dark": "#526073",
+        "wall_mid": "#79899E",
+        "wall_trim": "#B5C4D4",
+        "floor_shadow": "#3A544E",
+        "floor_base": "#496961",
+        "floor_detail": "#577A71",
+        "prop_shadow": "#4C586E",
+        "prop_mid": "#98A8BD",
+        "prop_highlight": "#EEF4FA",
+        "accent_primary": "#E84A5F",
+        "accent_secondary": "#3BA6FF"
+      },
+      "ui_box": {
+        "bg": "#FFF8E7",
+        "border_outer": "#1B1E2E",
+        "border_inner": "#469E68",
+        "text": "#1E2233",
+        "text_highlight": "#0369A1"
+      },
+      "cue_states": {
+        "neutral": "#FBBF24",
+        "alert": "#E84A5F",
+        "solved": "#3BA6FF"
+      }
+    },
+    "stealth": {
+      "label": "Midnight Patrol Cobalt",
+      "used_in": ["hall_stealth"],
+      "room": {
+        "ink_outline": "#0D121F",
+        "wall_dark": "#192236",
+        "wall_mid": "#273552",
+        "wall_trim": "#445880",
+        "floor_shadow": "#151C2B",
+        "floor_base": "#1E273B",
+        "floor_detail": "#63574D",
+        "prop_shadow": "#243047",
+        "prop_mid": "#5D7094",
+        "prop_highlight": "#B4C6E6",
+        "accent_primary": "#F7B731",
+        "accent_secondary": "#EF4444"
+      },
+      "ui_box": {
+        "bg": "#111726",
+        "border_outer": "#070B14",
+        "border_inner": "#475E8C",
+        "text": "#E2E8F0",
+        "text_highlight": "#F7B731"
+      },
+      "cue_states": {
+        "neutral": "#F7B731",
+        "alert": "#EF4444",
+        "solved": "#34D399"
+      }
+    },
+    "pattern": {
+      "label": "Harmonic Dusk Marble",
+      "used_in": ["hall_pattern"],
+      "room": {
+        "ink_outline": "#19152B",
+        "wall_dark": "#3E3A59",
+        "wall_mid": "#5C5680",
+        "wall_trim": "#9690BA",
+        "floor_shadow": "#2E2C45",
+        "floor_base": "#3B3857",
+        "floor_detail": "#484569",
+        "prop_shadow": "#433F63",
+        "prop_mid": "#857FAD",
+        "prop_highlight": "#EBE7FF",
+        "accent_primary": "#F5C443",
+        "accent_secondary": "#4FD1E8"
+      },
+      "ui_box": {
+        "bg": "#1E1B30",
+        "border_outer": "#110F1D",
+        "border_inner": "#8A76B8",
+        "text": "#F5F2FF",
+        "text_highlight": "#F5C443"
+      },
+      "cue_states": {
+        "neutral": "#4FD1E8",
+        "alert": "#F43F5E",
+        "solved": "#F5C443"
+      }
+    }
+  }
+}

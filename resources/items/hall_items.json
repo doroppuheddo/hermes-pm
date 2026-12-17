@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "item_id": "item_fireplace_tongs",
+      "name": "Iron Fireplace Tongs",
+      "scope": "layer",
+      "scenario_tags": ["horror"],
+      "tier1_label": "Heavy iron tongs stained with soot.",
+      "tier2_detail": "Long enough to grip red-hot brass safely from inside live hearth embers."
+    },
+    {
+      "item_id": "item_brass_key",
+      "name": "Tarnished Brass Key",
+      "scope": "layer",
+      "scenario_tags": ["horror"],
+      "tier1_label": "A warm brass key pulled from ash.",
+      "tier2_detail": "Tiny pendulum teeth stamped on the bow—sized for an antique clock case."
+    },
+    {
+      "item_id": "item_lion_medallion",
+      "name": "Lion Crest Medallion",
+      "scope": "layer",
+      "scenario_tags": ["horror"],
+      "tier1_label": "A weighty bronze medallion.",
+      "tier2_detail": "Its beveled edge matches the circular deadbolt recess on the north exit door."
+    },
+    {
+      "item_id": "item_uv_flashlight",
+      "name": "UV Inspection Torch",
+      "scope": "layer",
+      "scenario_tags": ["escape"],
+      "tier1_label": "A compact purple-lens flashlight.",
+      "tier2_detail": "Emits 365nm ultraviolet light—reveals hidden phosphor security markings on stone."
+    },
+    {
+      "item_id": "item_service_bell",
+      "name": "Brass Service Bell",
+      "scope": "layer",
+      "scenario_tags": ["stealth"],
+      "tier1_label": "A polished parlor desk bell.",
+      "tier2_detail": "One sharp tap rings clearly across 8 tiles—long enough to pull a watchman off post."
+    },
+    {
+      "item_id": "item_winding_key",
+      "name": "Rusted Winding Key",
+      "scope": "layer",
+      "scenario_tags": ["echo_shift"],
+      "tier1_label": "A notched brass key pulled from a torn portrait.",
+      "tier2_detail": "Teeth fit a sunlit mantelpiece clock—'Set hands to 03:00' is scratched along the rim."
+    },
+    {
+      "item_id": "item_crystal_shard",
+      "name": "Azure Polarity Shard",
+      "scope": "global_relic",
+      "scenario_tags": ["zelda", "meta"],
+      "tier1_label": "A cold, faceted sapphire prism.",
+      "tier2_detail": "Relic 1/3 — Claimed from the Amber-Azure vault chest in Plates & Crystals."
+    },
+    {
+      "item_id": "item_watchman_emblem",
+      "name": "Silent Owl Emblem",
+      "scope": "global_relic",
+      "scenario_tags": ["stealth", "meta"],
+      "tier1_label": "A matte-black silver lapel pin.",
+      "tier2_detail": "Relic 2/3 — Awarded for escaping Night Patrol without triggering a full alert."
+    },
+    {
+      "item_id": "item_tuning_crest",
+      "name": "Golden Tuning Crest",
+      "scope": "global_relic",
+      "scenario_tags": ["pattern", "meta"],
+      "tier1_label": "A resonant brass fork crest.",
+      "tier2_detail": "Relic 3/3 — Earned by echoing the Singing Obelisk cleanly in Rhythm & Seal."
+    }
+  ]
+}

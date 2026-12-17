@@ -1,0 +1,114 @@
+{
+  "scenario_id": "hall_pattern",
+  "title": "Rhythm & Seal",
+  "base_layout": "mansion_hall",
+  "layer": "pattern",
+  "palette": "pattern",
+  "initial_flags": {
+    "pattern_rule_read": false,
+    "pattern_stage": 1,
+    "pattern_mistakes": 0,
+    "pattern_seal_broken": false,
+    "pattern_clean_bonus": false,
+    "hall_pattern_escaped": false
+  },
+  "entities": [
+    {
+      "entity_id": "pattern_runic_door",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["locked", "exit", "seal_linked"],
+      "params": {
+        "required_flag": "pattern_seal_broken",
+        "unlock_flag": "hall_pattern_escaped",
+        "clue_id": "clue_pattern_door"
+      }
+    },
+    {
+      "entity_id": "pattern_singing_obelisk",
+      "entity_type": "sequence_emitter",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["telegraph", "pattern_master", "two_tier_inspect"],
+      "params": {
+        "stages": {
+          "1": ["north", "east", "west"],
+          "2": ["north", "east", "south", "west"]
+        },
+        "flash_interval_sec": 0.52,
+        "unlock_flag": "pattern_seal_broken",
+        "clean_bonus_flag": "pattern_clean_bonus",
+        "grants_bonus_item": "item_tuning_crest",
+        "clue_id": "clue_pattern_obelisk"
+      }
+    },
+    {
+      "entity_id": "pattern_stone_plaque",
+      "entity_type": "clue_object",
+      "slot_id": "west_corner",
+      "x": 2,
+      "y": 2,
+      "tags": ["rule_provider", "two_tier_inspect"],
+      "params": {
+        "sets_flag_on_tier2": "pattern_rule_read",
+        "mapping_note": "Gold=North · Emerald=East · Crimson=South · Cobalt=West",
+        "clue_id": "clue_pattern_plaque"
+      }
+    },
+    {
+      "entity_id": "pattern_reset_crystal",
+      "entity_type": "reset_trigger",
+      "slot_id": "east_corner",
+      "x": 12,
+      "y": 2,
+      "tags": ["instant_reset", "replay_cue"],
+      "params": {
+        "clears_input_buffer": true,
+        "replays_current_stage": true,
+        "clue_id": "clue_pattern_reset"
+      }
+    },
+    {
+      "entity_id": "pattern_harmony_alcove",
+      "entity_type": "bonus_shrine",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["clean_run_reward", "minigame_trigger", "two_tier_inspect"],
+      "params": {
+        "fallback_minigame": {
+          "mechanic": "timing_bar",
+          "skin": "tuning_fork_sync",
+          "title": "HARMONY CHIME",
+          "prompt": "MATCH THE TUNING BEAT",
+          "beats": 3,
+          "zone_width": 0.22,
+          "cursor_speed": 1.25
+        },
+        "unlock_flag": "pattern_clean_bonus",
+        "grants_item": "item_tuning_crest",
+        "clue_id": "clue_pattern_bonus"
+      }
+    },
+    {
+      "entity_id": "pattern_compass_plates",
+      "entity_type": "floor_sequence_input",
+      "slot_id": "floor_grid",
+      "x": 7,
+      "y": 2,
+      "tags": ["pressure_plates", "directional_array"],
+      "params": {
+        "plates": {
+          "north": [7, 2],
+          "east": [10, 4],
+          "south": [7, 6],
+          "west": [4, 4]
+        },
+        "emits_local": "pattern_plate_pressed"
+      }
+    }
+  ]
+}

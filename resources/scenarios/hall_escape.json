@@ -1,0 +1,117 @@
+{
+  "scenario_id": "hall_escape",
+  "title": "Lockdown Protocol",
+  "base_layout": "mansion_hall",
+  "layer": "escape",
+  "palette": "escape",
+  "initial_flags": {
+    "escape_painting_read": false,
+    "has_uv_light": false,
+    "escape_uv_wall_read": false,
+    "escape_code_verified": false,
+    "escape_terminal_powered": false,
+    "hall_escape_unlocked": false
+  },
+  "entities": [
+    {
+      "entity_id": "escape_blast_door",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["locked", "exit", "powered_seal"],
+      "params": {
+        "required_flag": "escape_terminal_powered",
+        "unlock_flag": "hall_escape_unlocked",
+        "clue_id": "clue_escape_door"
+      }
+    },
+    {
+      "entity_id": "escape_terminal",
+      "entity_type": "locked_mechanism",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["terminal", "minigame_trigger", "multi_stage", "two_tier_inspect"],
+      "params": {
+        "stage1_minigame": {
+          "mechanic": "ring_dial",
+          "skin": "crt_keypad_3digit",
+          "title": "LOCKDOWN PIN",
+          "prompt": "ENTER ORDER: ▲ · ● · ■",
+          "dial_count": 3,
+          "dials": [
+            ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+            ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+            ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+          ],
+          "solution": ["4", "7", "2"],
+          "unlock_flag": "escape_code_verified"
+        },
+        "stage2_minigame": {
+          "mechanic": "timing_bar",
+          "skin": "crt_fuse_stabilizer",
+          "title": "STABILIZE RELAY",
+          "prompt": "SYNC VOLTAGE SPIKES",
+          "beats": 3,
+          "zone_width": 0.25,
+          "cursor_speed": 1.15,
+          "unlock_flag": "escape_terminal_powered"
+        },
+        "clue_id": "clue_escape_terminal"
+      }
+    },
+    {
+      "entity_id": "escape_crest_painting",
+      "entity_type": "clue_object",
+      "slot_id": "west_corner",
+      "x": 2,
+      "y": 2,
+      "tags": ["rule_provider", "two_tier_inspect"],
+      "params": {
+        "sets_flag_on_tier2": "escape_painting_read",
+        "rule_payload": ["triangle", "circle", "square"],
+        "clue_id": "clue_escape_painting"
+      }
+    },
+    {
+      "entity_id": "escape_uv_cabinet",
+      "entity_type": "container",
+      "slot_id": "east_corner",
+      "x": 12,
+      "y": 2,
+      "tags": ["lootable", "two_tier_inspect"],
+      "params": {
+        "grants_item": "item_uv_flashlight",
+        "sets_flag_on_loot": "has_uv_light",
+        "clue_id": "clue_escape_uv_rack"
+      }
+    },
+    {
+      "entity_id": "escape_phosphor_wall",
+      "entity_type": "uv_clue_surface",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["value_provider", "requires_uv", "two_tier_inspect"],
+      "params": {
+        "required_item": "item_uv_flashlight",
+        "sets_flag_on_uv_scan": "escape_uv_wall_read",
+        "value_payload": { "square": 2, "triangle": 4, "circle": 7 },
+        "clue_id": "clue_escape_south_wall"
+      }
+    },
+    {
+      "entity_id": "escape_conduit_floor",
+      "entity_type": "floor_clue_zone",
+      "slot_id": "floor_grid",
+      "x": 7,
+      "y": 2,
+      "tags": ["hazard_tape", "ambient_clue"],
+      "params": {
+        "power_lines": [[7, 1], [7, 2], [7, 3]],
+        "clue_id": "clue_escape_floor"
+      }
+    }
+  ]
+}

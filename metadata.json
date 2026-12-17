@@ -1,0 +1,6 @@
+{
+  "name": "Ember Red: Pocket Chronicles",
+  "description": "A retro GBA-style monster-taming RPG with crisp pixel art, smooth tile movement, turn-based battles, and responsive controls for desktop and mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

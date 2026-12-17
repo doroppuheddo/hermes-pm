@@ -1,0 +1,119 @@
+{
+  "scenario_id": "hall_stealth",
+  "title": "Night Patrol",
+  "base_layout": "mansion_hall",
+  "layer": "stealth",
+  "palette": "stealth",
+  "initial_flags": {
+    "stealth_briefing_read": false,
+    "has_service_bell": false,
+    "stealth_checkpoint_active": false,
+    "stealth_breaker_thrown": false,
+    "stealth_alert_triggered": false,
+    "stealth_no_alert_bonus": true,
+    "hall_stealth_escaped": false
+  },
+  "entities": [
+    {
+      "entity_id": "stealth_maglock_door",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["locked", "exit", "breaker_linked"],
+      "params": {
+        "required_flag": "stealth_breaker_thrown",
+        "bonus_flag_check": "stealth_no_alert_bonus",
+        "grants_bonus_item": "item_watchman_emblem",
+        "unlock_flag": "hall_stealth_escaped",
+        "clue_id": "clue_stealth_door"
+      }
+    },
+    {
+      "entity_id": "stealth_captain_desk",
+      "entity_type": "save_clue_station",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["checkpoint", "cover", "two_tier_inspect"],
+      "params": {
+        "sets_flag_on_reach": "stealth_checkpoint_active",
+        "sets_flag_on_tier2": "stealth_briefing_read",
+        "respawn_tile": [7, 5],
+        "clue_id": "clue_stealth_logbook"
+      }
+    },
+    {
+      "entity_id": "stealth_bell_stand",
+      "entity_type": "container",
+      "slot_id": "west_corner",
+      "x": 2,
+      "y": 2,
+      "tags": ["lootable", "decoy_source", "two_tier_inspect"],
+      "params": {
+        "grants_item": "item_service_bell",
+        "sets_flag_on_loot": "has_service_bell",
+        "lure_anchor_tile": [2, 2],
+        "lure_radius": 8,
+        "lure_duration_sec": 4.5,
+        "clue_id": "clue_stealth_bell"
+      }
+    },
+    {
+      "entity_id": "stealth_curtain_alcove",
+      "entity_type": "hiding_spot",
+      "slot_id": "east_corner",
+      "x": 12,
+      "y": 2,
+      "tags": ["concealment", "line_of_sight_break"],
+      "params": {
+        "hide_tile": [12, 2],
+        "grants_hidden_tag": true,
+        "clue_id": "clue_stealth_nook"
+      }
+    },
+    {
+      "entity_id": "stealth_power_breaker",
+      "entity_type": "locked_mechanism",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["minigame_trigger", "noise_on_solve", "two_tier_inspect"],
+      "params": {
+        "minigame_config": {
+          "mechanic": "timing_bar",
+          "skin": "silent_needle_breaker",
+          "title": "QUIET BREAKER",
+          "prompt": "THROW SWITCH SILENTLY",
+          "beats": 2,
+          "zone_width": 0.28,
+          "cursor_speed": 1.1
+        },
+        "unlock_flag": "stealth_breaker_thrown",
+        "triggers_guard_state": "brisk_check_south",
+        "clue_id": "clue_stealth_breaker"
+      }
+    },
+    {
+      "entity_id": "stealth_patrol_loop",
+      "entity_type": "stealth_floor_system",
+      "slot_id": "floor_grid",
+      "x": 3,
+      "y": 2,
+      "tags": ["patrol_guard", "vision_cone", "noisy_tiles"],
+      "params": {
+        "guard_waypoints": [[3, 2], [3, 7], [11, 7], [11, 2]],
+        "corner_pause_sec": 1.4,
+        "move_interval_sec": 0.48,
+        "vision_range_tiles": 4,
+        "alert_grace_sec": 0.45,
+        "noisy_tiles": [
+          [5, 3], [6, 3], [7, 3], [8, 3], [9, 3],
+          [5, 5], [6, 5], [7, 5], [8, 5], [9, 5],
+          [5, 6], [6, 6], [7, 6], [8, 6], [9, 6]
+        ],
+        "noise_alert_radius": 3
+      }
+    }
+  ]
+}

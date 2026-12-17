@@ -1,0 +1,113 @@
+{
+  "scenario_id": "hall_zelda",
+  "title": "Plates & Crystals",
+  "base_layout": "mansion_hall",
+  "layer": "zelda",
+  "palette": "zelda",
+  "initial_flags": {
+    "crystal_state": "red",
+    "zelda_statue_moved": false,
+    "zelda_plate_pressed": false,
+    "zelda_rule_read": false,
+    "zelda_bonus_opened": false,
+    "hall_zelda_cleared": false
+  },
+  "entities": [
+    {
+      "entity_id": "zelda_north_gate",
+      "entity_type": "exit_door",
+      "slot_id": "door_north",
+      "x": 7,
+      "y": 0,
+      "tags": ["barrier_linked", "exit"],
+      "params": {
+        "required_flag": "zelda_plate_pressed",
+        "unlock_flag": "hall_zelda_cleared",
+        "clue_id": "clue_zelda_door"
+      }
+    },
+    {
+      "entity_id": "zelda_crystal_switch",
+      "entity_type": "toggle_switch",
+      "slot_id": "center_piece",
+      "x": 7,
+      "y": 4,
+      "tags": ["toggle", "crystal", "two_tier_inspect"],
+      "params": {
+        "toggles_flag": "crystal_state",
+        "values": ["red", "blue"],
+        "emits_local": "crystal_polarity_shifted",
+        "clue_id": "clue_zelda_crystal"
+      }
+    },
+    {
+      "entity_id": "zelda_heavy_statue",
+      "entity_type": "pushable_block",
+      "slot_id": "west_corner",
+      "x": 3,
+      "y": 3,
+      "tags": ["pushable", "ice_slider", "resettable", "two_tier_inspect"],
+      "params": {
+        "origin_tile": [3, 3],
+        "pedestal_tile": [2, 2],
+        "sets_flag_on_tier2": "zelda_rule_read",
+        "bonus_rule_payload": ["R", "B", "R"],
+        "supports_recall_reset": true,
+        "clue_id": "clue_zelda_statue"
+      }
+    },
+    {
+      "entity_id": "zelda_frost_sheet",
+      "entity_type": "slide_surface",
+      "slot_id": "east_corner",
+      "x": 11,
+      "y": 3,
+      "tags": ["ice_tiles", "momentum"],
+      "params": {
+        "ice_bounds": [[9, 3], [12, 5]],
+        "bumper_tiles": [[13, 3]],
+        "clue_id": "clue_zelda_ice"
+      }
+    },
+    {
+      "entity_id": "zelda_relic_chest",
+      "entity_type": "locked_mechanism",
+      "slot_id": "south_wall",
+      "x": 7,
+      "y": 8,
+      "tags": ["optional_bonus", "minigame_trigger", "two_tier_inspect"],
+      "params": {
+        "minigame_config": {
+          "mechanic": "ring_dial",
+          "skin": "crystal_tumbler_3slot",
+          "title": "CRYSTAL VAULT",
+          "prompt": "AMBER · AZURE · AMBER",
+          "dial_count": 3,
+          "dials": [
+            ["R", "B"],
+            ["R", "B"],
+            ["R", "B"]
+          ],
+          "solution": ["R", "B", "R"]
+        },
+        "unlock_flag": "zelda_bonus_opened",
+        "grants_item": "item_crystal_shard",
+        "clue_id": "clue_zelda_chest"
+      }
+    },
+    {
+      "entity_id": "zelda_barrier_grid",
+      "entity_type": "floor_puzzle_layer",
+      "slot_id": "floor_grid",
+      "x": 12,
+      "y": 6,
+      "tags": ["red_blue_blocks", "pressure_plate"],
+      "params": {
+        "red_barriers": [[4, 3], [12, 5], [11, 6]],
+        "blue_barriers": [[9, 3]],
+        "target_plate_tile": [12, 6],
+        "sets_flag_on_press": "zelda_plate_pressed"
+      }
+    }
+  ]
+}
