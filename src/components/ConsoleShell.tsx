@@ -35,10 +35,9 @@ const KEY_TO_BTN: Record<string, GameButton> = {
   KeyC: 'SHRINK',
   KeyR: 'ROTATE',
   KeyI: 'SELECT',
-  Tab: 'SELECT',
 };
 
-export const ConsoleShell: React.FC = () => {
+export const ConsoleShell: React.FC<{ active: boolean }> = ({ active }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
   const dpadRef = useRef<HTMLDivElement | null>(null);
@@ -107,6 +106,7 @@ export const ConsoleShell: React.FC = () => {
 
   // Main 60fps Game Loop + Gamepad Polling
   useEffect(() => {
+    if (!active) return;
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -176,32 +176,40 @@ export const ConsoleShell: React.FC = () => {
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
+    return () => {
+      cancelAnimationFrame(rafId);
+      soundEngine.setMusicTheme('NONE');
+      engineRef.current?.heldDirections.clear();
+      engineRef.current?.setRunHeld(false);
+      activeDpadDirRef.current = null;
+      prevGamepadBtnsRef.current = [];
+    };
+  }, [active]);
 
   // Poll live debug state only while Debug Workbench is open
   useEffect(() => {
-    if (!debugOpen) return;
+    if (!active || !debugOpen) return;
     refreshDebugSnap();
     const id = window.setInterval(refreshDebugSnap, 120);
     return () => clearInterval(id);
-  }, [debugOpen, refreshDebugSnap]);
+  }, [active, debugOpen, refreshDebugSnap]);
 
   // Keyboard Listeners
   useEffect(() => {
+    if (!active) return;
     const isFormTarget = (target: EventTarget | null): boolean =>
+      target instanceof HTMLButtonElement ||
       target instanceof HTMLSelectElement ||
       target instanceof HTMLInputElement ||
       target instanceof HTMLTextAreaElement;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'F9' || (e.code === 'Backquote' && !isFormTarget(e.target))) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isFormTarget(e.target)) return;
+      if (e.code === 'F9' || e.code === 'Backquote') {
         e.preventDefault();
         if (!e.repeat) toggleDebugMode();
         return;
       }
-      if (isFormTarget(e.target)) return;
-
       const dir = KEY_TO_DIR[e.code];
       const btn = KEY_TO_BTN[e.code];
       if (!dir && !btn) return;
@@ -234,9 +242,12 @@ export const ConsoleShell: React.FC = () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
-      if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
     };
-  }, [pressAction, pressDir, toggleDebugMode]);
+  }, [active, pressAction, pressDir, toggleDebugMode]);
+
+  useEffect(() => () => {
+    if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
+  }, []);
 
   // Ergonomic Touch/Pointer D-Pad with thumb-slide support
   const resolveDpadDirection = (clientX: number, clientY: number): Direction | null => {
@@ -275,7 +286,7 @@ export const ConsoleShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh w-full bg-[#121318] text-slate-100 flex flex-col items-center justify-between px-3 py-3 sm:px-6 sm:py-4 select-none overflow-x-hidden overflow-y-auto">
+    <div className="game-console w-full bg-[#121318] text-slate-100 flex flex-col items-center justify-between px-3 py-3 sm:px-6 sm:py-4 select-none overflow-x-hidden overflow-y-auto">
       {/* Minimal Single-Row Top Bar */}
       <header className="w-full max-w-5xl flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-baseline gap-3 min-w-0">
@@ -436,7 +447,7 @@ export const ConsoleShell: React.FC = () => {
       </header>
 
       {/* Main Handheld / Arcade Viewport */}
-      <main className="flex-1 w-full max-w-5xl flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 my-2 min-h-0">
+      <div className="flex-1 w-full max-w-5xl flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 my-2 min-h-0">
         {/* Arcade Frame + 4:3 Pixel Screen (320x240) */}
         <div
           className={`relative flex flex-col items-center justify-center rounded-2xl border shadow-2xl transition-all duration-200 ${
@@ -449,6 +460,8 @@ export const ConsoleShell: React.FC = () => {
           <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-[#0B0C10] border-2 border-[#0F1015] shadow-inner">
             <canvas
               ref={canvasRef}
+              tabIndex={0}
+              aria-label="Game screen. Arrow keys or WASD to move, Z to interact, Escape for menu."
               width={GBA_WIDTH}
               height={GBA_HEIGHT}
               className="w-full h-full block pixel-canvas"
@@ -508,6 +521,7 @@ export const ConsoleShell: React.FC = () => {
                   onPointerLeave={() => pressAction('B', false)}
                   onPointerCancel={() => pressAction('B', false)}
                   className="w-14 h-14 rounded-full bg-[#B91C1C] active:translate-y-0.5 hover:bg-[#DC2626] border-b-4 border-[#7F1D1D] text-white font-arcade text-base shadow-lg flex items-center justify-center touch-none cursor-pointer transition-transform"
+                  onClick={e => { if (e.detail === 0) { pressAction('B', true); pressAction('B', false); } }}
                   aria-label="B Button (Back or Run)"
                 >
                   B
@@ -525,6 +539,7 @@ export const ConsoleShell: React.FC = () => {
                   onPointerLeave={() => pressAction('A', false)}
                   onPointerCancel={() => pressAction('A', false)}
                   className="-translate-y-4 w-14 h-14 rounded-full bg-[#DC2626] active:translate-y-0 hover:bg-[#EF4444] border-b-4 border-[#991B1B] text-white font-arcade text-base shadow-lg flex items-center justify-center touch-none cursor-pointer transition-transform"
+                  onClick={e => { if (e.detail === 0) pressAction('A', true); }}
                   aria-label="A Button (Confirm or Interact)"
                 >
                   A
@@ -579,7 +594,7 @@ export const ConsoleShell: React.FC = () => {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       {/* Toggleable Debug Workbench */}
       {debugOpen && debugSnap && (

@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Workspace browser regression</title>
+<!-- Run the dev server, then open /tests/workspace.html. No saved progress is changed. -->
+<output aria-live="polite">Running…</output>
+<iframe src="/" title="Application under test" style="width:100%;height:70vh;border:0"></iframe>
+<script type="module">
+  const frame = document.querySelector('iframe');
+  const result = document.querySelector('output');
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function check(condition, message) { if (!condition) throw new Error(message); }
+  try {
+    const doc = () => frame.contentDocument;
+    for (let i = 0; !doc()?.querySelector('canvas') && i < 200; i++) await wait(50);
+    const canvas = doc().querySelector('canvas');
+    check(canvas, 'Existing game did not mount');
+    const win = frame.contentWindow;
+    let polls = 0;
+    Object.defineProperty(win.navigator, 'getGamepads', { configurable: true, value: () => { polls++; return []; } });
+    function section(name) {
+      [...doc().querySelectorAll('nav button')].find(b => b.textContent === name).click();
+    }
+    function debugKey() {
+      win.dispatchEvent(new win.KeyboardEvent('keydown', { code: 'F9', bubbles: true }));
+    }
+    const workbench = () => doc().querySelector('[aria-label="Debug Workbench"]');
+    debugKey(); await wait(160);
+    check(workbench() && polls > 0, 'Active game did not handle input and poll');
+    section('Inbox'); await wait(80);
+    check(!canvas.getClientRects().length, 'Game remained visible');
+    const paused = polls;
+    debugKey(); await wait(200);
+    check(workbench(), 'Inactive game handled a hidden keyboard shortcut');
+    check(polls === paused, 'Inactive game loop still polling');
+    section('VIBED'); await wait(160);
+    check(doc().querySelector('canvas') === canvas && canvas.getClientRects().length, 'Lost the mounted session');
+    check(workbench() && polls > paused && doc().activeElement === canvas, 'Game state or focus did not resume');
+    result.textContent = 'PASS: opening, inactive input, paused loop, retained state and keyboard focus';
+  } catch (error) { result.textContent = 'FAIL: ' + error.message; throw error; }
+</script>
